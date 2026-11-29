@@ -36,7 +36,7 @@ acorn source: https://github.com/acornjs/acorn/blob/8.18.0/acorn/src/state.js
 * `options` {Partial}
 * `input` {string}
 * `startPos` {number}
-* Returns: {SyntaxParser}
+* Returns: {JavascriptSyntaxParser}
 
 **`Experimental`**
 
@@ -56,16 +56,13 @@ acorn source: https://github.com/acornjs/acorn/blob/8.18.0/acorn/src/state.js
 * `keywords` {RegExp} 
 * `labels` {LabelLike[]} 
 * `lastTokEnd` {number} 
-* `lastTokEndLoc` {Position} 
 * `lastTokStart` {number} 
-* `lastTokStartLoc` {Position} 
 * `lineStart` {number} 
 * `options` {ResolvedOptionsSyntaxParser} 
 * `parsing` {boolean} Set by the parse entry points; a parser that only hands out tokens
 keeps its top-level scope and reads its contexts instead.
 * `pos` {number} 
 * `potentialArrowAt` {number} 
-* `potentialArrowInForAwait` {boolean} 
 * `privateNameStack` {any[]} 
 * `regexpState` {RegExpValidationState} 
 * `reservedWords` {RegExp} 
@@ -569,7 +566,7 @@ that the named-capture goal symbol was the right one.
 
 * `input` {string}
 * `options` {Partial}
-* Returns: {SyntaxParser}
+* Returns: {JavascriptSyntaxParser}
 
 **`Experimental`**
 
@@ -792,6 +789,533 @@ reused across parses grows once rather than on every parse.
 
 ***
 
+## Class: `SyntaxTree`
+
+**`Experimental`**
+
+A JavaScript syntax tree held as a struct of arrays: a node is an integer
+id from 1, `0` is no node, and it reads as the CSS and HTML paths do.
+ exposed as `webpack.javascript.syntax.parser.SyntaxTree`; unstable API
+
+### Constructors
+
+#### `new SyntaxTree()`
+
+> Stability: 1 - Experimental
+
+* Returns: {SyntaxTree}
+
+**`Experimental`**
+
+### Methods
+
+#### `add(type, start, end)`
+
+> Stability: 1 - Experimental
+
+* `type` {number}
+* `start` {number}
+* `end` {number}
+* Returns: {number}
+
+**`Experimental`**
+
+#### `addEstree(root[, input][, skipUnknown])`
+
+> Stability: 1 - Experimental
+
+* `root` {EstreeInput}
+* `input` {string}
+* `skipUnknown` {boolean}
+* Returns: {number}
+
+**`Experimental`**
+
+Writes a parsed node and everything under it, children before their
+parent in source order, as the parser writes; a child already written
+stands as its id.
+
+#### `addList(items, count)`
+
+> Stability: 1 - Experimental
+
+* `items` {number[]}
+* `count` {number}
+* Returns: {number}
+
+**`Experimental`**
+
+#### `addLiteralNode(start, end, value, raw)`
+
+> Stability: 1 - Experimental
+
+* `start` {number}
+* `end` {number}
+* `value` {TreeValue}
+* `raw` {string}
+* Returns: {TreeNode}
+
+**`Experimental`**
+
+`addNode` for a literal, its value and raw text written in place, as a
+parse writes one for every string and number.
+
+#### `addNode(type, start, end, flags[, slot0][, slot1][, slot2][, slot3])`
+
+> Stability: 1 - Experimental
+
+###### T
+
+`T` *extends* {string} = {string}
+* `type` {number|TreeTypeCode}
+* `start` {number}
+* `end` {number}
+* `flags` {number}
+* `slot0` {number}
+* `slot1` {number}
+* `slot2` {number}
+* `slot3` {number}
+* Returns: {TreeNode}
+
+**`Experimental`**
+
+Writes a node from its record, each slot a child node, a list from
+`addList` or a value from `addValue`, `0` or left out for none.
+
+#### `addNode0(type, start, end, flags)`
+
+> Stability: 1 - Experimental
+
+###### T
+
+`T` *extends* {string} = {string}
+* `type` {number|TreeTypeCode}
+* `start` {number}
+* `end` {number}
+* `flags` {number}
+* Returns: {TreeNode}
+
+**`Experimental`**
+
+`addNode` for a node whose record holds no slot, as `this`.
+
+#### `addNode2(type, start, end, flags, slot0, slot1)`
+
+> Stability: 1 - Experimental
+
+###### T
+
+`T` *extends* {string} = {string}
+* `type` {number|TreeTypeCode}
+* `start` {number}
+* `end` {number}
+* `flags` {number}
+* `slot0` {number}
+* `slot1` {number}
+* Returns: {TreeNode}
+
+**`Experimental`**
+
+`addNode` for a node whose record holds two slots, as a member
+expression or a call does, written without reading its slot count.
+
+#### `addValue([value])`
+
+> Stability: 1 - Experimental
+
+* `value` {string|number|bigint|boolean|RegExp|object}
+* Returns: {number}
+
+**`Experimental`**
+
+#### `addValueNode(type, start, end, value)`
+
+> Stability: 1 - Experimental
+
+###### T
+
+`T` *extends* {string} = {string}
+* `type` {number|TreeTypeCode}
+* `start` {number}
+* `end` {number}
+* `value` {TreeValue}
+* Returns: {TreeNode}
+
+**`Experimental`**
+
+`addNode` for a node whose record is one value, as an identifier's name.
+
+#### `appendEstree(object, input)`
+
+> Stability: 1 - Experimental
+
+* `object` {EstreeInput}
+* `input` {string}
+* Returns: {number}
+
+**`Experimental`**
+
+Writes a node a plugin built while this tree is read into it, keeping
+the lazy objects already made reading the columns the write may grow.
+
+#### `end(node)`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* Returns: {number}
+
+**`Experimental`**
+
+#### `estree(node)`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* Returns: {ExpressionStatement|BlockStatement|StaticBlock|EmptyStatement|DebuggerStatement|WithStatement|ReturnStatement|LabeledStatement|BreakStatement|ContinueStatement|IfStatement|SwitchStatement|ThrowStatement|TryStatement|WhileStatement|DoWhileStatement|ForStatement|ForInStatement|ForOfStatement|FunctionDeclaration|VariableDeclaration|ClassDeclaration|ImportDeclaration|ExportNamedDeclaration|ExportDefaultDeclaration|ExportAllDeclaration|Identifier|PrivateIdentifier|SimpleLiteral|RegExpLiteral|BigIntLiteral|VariableDeclarator|Property|ClassBody|Program|SpreadElement|Super|PropertyDefinition|MethodDefinition|TemplateElement|SwitchCase|CatchClause|FunctionExpression|ArrowFunctionExpression|AssignmentProperty|ClassExpression|MemberExpression|SimpleCallExpression|NewExpression|BinaryExpression|LogicalExpression|AssignmentExpression|AwaitExpression|YieldExpression|UnaryExpression|UpdateExpression|ArrayExpression|ObjectExpression|ThisExpression|ConditionalExpression|TemplateLiteral|TaggedTemplateExpression|SequenceExpression|ChainExpression|ImportExpression|MetaProperty|ImportSpecifier|ImportDefaultSpecifier|ImportNamespaceSpecifier|ExportSpecifier|ObjectPattern|ArrayPattern|RestElement|AssignmentPattern}
+
+**`Experimental`**
+
+The ESTree object of a node of this tree, the same object each time:
+the lazy one once `lazyEstree` was asked for, else as `toEstreeObject`
+builds it without options.
+
+#### `estreeObject(node[, options][, input])`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* `options` {EstreeObjectOptions}
+* `input` {string}
+* Returns: {ExpressionStatement|BlockStatement|StaticBlock|EmptyStatement|DebuggerStatement|WithStatement|ReturnStatement|LabeledStatement|BreakStatement|ContinueStatement|IfStatement|SwitchStatement|ThrowStatement|TryStatement|WhileStatement|DoWhileStatement|ForStatement|ForInStatement|ForOfStatement|FunctionDeclaration|VariableDeclaration|ClassDeclaration|ImportDeclaration|ExportNamedDeclaration|ExportDefaultDeclaration|ExportAllDeclaration|Identifier|PrivateIdentifier|SimpleLiteral|RegExpLiteral|BigIntLiteral|VariableDeclarator|Property|ClassBody|Program|SpreadElement|Super|PropertyDefinition|MethodDefinition|TemplateElement|SwitchCase|CatchClause|FunctionExpression|ArrowFunctionExpression|AssignmentProperty|ClassExpression|MemberExpression|SimpleCallExpression|NewExpression|BinaryExpression|LogicalExpression|AssignmentExpression|AwaitExpression|YieldExpression|UnaryExpression|UpdateExpression|ArrayExpression|ObjectExpression|ThisExpression|ConditionalExpression|TemplateLiteral|TaggedTemplateExpression|SequenceExpression|ChainExpression|ImportExpression|MetaProperty|ImportSpecifier|ImportDefaultSpecifier|ImportNamespaceSpecifier|ExportSpecifier|ObjectPattern|ArrayPattern|RestElement|AssignmentPattern}
+
+**`Experimental`**
+
+The ESTree object of a node of this tree as `toEstreeObject` builds it,
+the same object for the same options. A long node reads each child from
+the tree when its field is first read: a release copies what they read.
+
+#### `evaluationSource(node)`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* Returns: {LazySource}
+
+**`Experimental`**
+
+The source an evaluation of a node reads: unpinned when a rebuild can
+make the node again, so a release copies nothing for it.
+
+#### `field(i, field, node)`
+
+> Stability: 1 - Experimental
+
+* `i` {number}
+* `field` {number}
+* `node` {number}
+* Returns: {number}
+
+**`Experimental`**
+
+#### `fieldCount(field, node)`
+
+> Stability: 1 - Experimental
+
+* `field` {number}
+* `node` {number}
+* Returns: {number}
+
+**`Experimental`**
+
+#### `findNode(node, test)`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* `test` {object}
+* Returns: {boolean}
+
+**`Experimental`**
+
+Walks a node and what it holds, each before its children in field order.
+
+#### `flag(flag, node)`
+
+> Stability: 1 - Experimental
+
+* `flag` {number}
+* `node` {number}
+* Returns: {boolean}
+
+**`Experimental`**
+
+#### `htmlOpensAsOperators()`
+
+> Stability: 1 - Experimental
+
+* Returns: {number[]}
+
+**`Experimental`**
+
+Where the text reads `<!--` as `<`, `!` and `--`, as only a module does;
+a script, the source's text set in one, would read a comment from there.
+
+#### `lazyEstree(node)`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* Returns: {ExpressionStatement|BlockStatement|StaticBlock|EmptyStatement|DebuggerStatement|WithStatement|ReturnStatement|LabeledStatement|BreakStatement|ContinueStatement|IfStatement|SwitchStatement|ThrowStatement|TryStatement|WhileStatement|DoWhileStatement|ForStatement|ForInStatement|ForOfStatement|FunctionDeclaration|VariableDeclaration|ClassDeclaration|ImportDeclaration|ExportNamedDeclaration|ExportDefaultDeclaration|ExportAllDeclaration|Identifier|PrivateIdentifier|SimpleLiteral|RegExpLiteral|BigIntLiteral|VariableDeclarator|Property|ClassBody|Program|SpreadElement|Super|PropertyDefinition|MethodDefinition|TemplateElement|SwitchCase|CatchClause|FunctionExpression|ArrowFunctionExpression|AssignmentProperty|ClassExpression|MemberExpression|SimpleCallExpression|NewExpression|BinaryExpression|LogicalExpression|AssignmentExpression|AwaitExpression|YieldExpression|UnaryExpression|UpdateExpression|ArrayExpression|ObjectExpression|ThisExpression|ConditionalExpression|TemplateLiteral|TaggedTemplateExpression|SequenceExpression|ChainExpression|ImportExpression|MetaProperty|ImportSpecifier|ImportDefaultSpecifier|ImportNamespaceSpecifier|ExportSpecifier|ObjectPattern|ArrayPattern|RestElement|AssignmentPattern}
+
+**`Experimental`**
+
+The lazy ESTree object of a node: it builds a child's object the first
+time its field is read, so a node nothing reads gets none. From then on
+`estree` serves these objects for every node of this tree.
+
+#### `legacyAssert(node)`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* Returns: {boolean}
+
+**`Experimental`**
+
+#### `markLegacyAssert(node)`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* Returns: {void}
+
+**`Experimental`**
+
+Records that the legacy `assert` keyword opens a declaration's attributes.
+
+#### `name(node)`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* Returns: {string}
+
+**`Experimental`**
+
+#### `nodeOf(object)`
+
+> Stability: 1 - Experimental
+
+* `object` {NodeEstreeIndex}
+* Returns: {number}
+
+**`Experimental`**
+
+The node a lazy object of this tree stands for, the way back from `lazyEstree`.
+
+#### `object(node)`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* Returns: {ExpressionStatement|BlockStatement|StaticBlock|EmptyStatement|DebuggerStatement|WithStatement|ReturnStatement|LabeledStatement|BreakStatement|ContinueStatement|IfStatement|SwitchStatement|ThrowStatement|TryStatement|WhileStatement|DoWhileStatement|ForStatement|ForInStatement|ForOfStatement|FunctionDeclaration|VariableDeclaration|ClassDeclaration|ImportDeclaration|ExportNamedDeclaration|ExportDefaultDeclaration|ExportAllDeclaration|Identifier|PrivateIdentifier|SimpleLiteral|RegExpLiteral|BigIntLiteral|VariableDeclarator|Property|ClassBody|Program|SpreadElement|Super|PropertyDefinition|MethodDefinition|TemplateElement|SwitchCase|CatchClause|FunctionExpression|ArrowFunctionExpression|AssignmentProperty|ClassExpression|MemberExpression|SimpleCallExpression|NewExpression|BinaryExpression|LogicalExpression|AssignmentExpression|AwaitExpression|YieldExpression|UnaryExpression|UpdateExpression|ArrayExpression|ObjectExpression|ThisExpression|ConditionalExpression|TemplateLiteral|TaggedTemplateExpression|SequenceExpression|ChainExpression|ImportExpression|MetaProperty|ImportSpecifier|ImportDefaultSpecifier|ImportNamespaceSpecifier|ExportSpecifier|ObjectPattern|ArrayPattern|RestElement|AssignmentPattern}
+
+**`Experimental`**
+
+A node's ESTree object, as `estree` makes it: a path's way to an object
+for code that still reads one.
+
+#### `pinSource()`
+
+> Stability: 1 - Experimental
+
+* Returns: {LazySource}
+
+**`Experimental`**
+
+The columns a reader of this tree's nodes keeps reading after the tree is
+released and reused: a release copies them for it, as for a lazy object.
+
+#### `pushChildren(node, out)`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* `out` {number[]}
+* Returns: {void}
+
+**`Experimental`**
+
+Pushes a node's children in its fields' order, holes left out, for a
+walk that reaches every node without naming each type's fields.
+
+#### `range(node)`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* Returns: {number|number}
+
+**`Experimental`**
+
+#### `release()`
+
+> Stability: 1 - Experimental
+
+* Returns: {void}
+
+**`Experimental`**
+
+Hands the columns back once nothing reads the tree: the next tree reuses
+small ones, and a large one's ArrayBuffers are freed at once, where they
+would otherwise outlast the parse into the work after it.
+
+#### `reserve(nodes, slots, lists, items)`
+
+> Stability: 1 - Experimental
+
+* `nodes` {number}
+* `slots` {number}
+* `lists` {number}
+* `items` {number}
+* Returns: {void}
+
+**`Experimental`**
+
+Grows the columns once to hold this many more nodes, slots, lists and
+list items, where writing a tree of a known size would double them,
+copying each column every time.
+
+#### `reset()`
+
+> Stability: 1 - Experimental
+
+* Returns: {void}
+
+**`Experimental`**
+
+Forgets every node, keeping the columns for the next tree.
+
+#### `set(node, name[, value])`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* `name` {string}
+* `value` {string|number|bigint|boolean|RegExp|number[]|object}
+* Returns: {void}
+
+**`Experimental`**
+
+Sets one field of a node: a child node, an array of them for a list,
+`0` or null where ESTree has null.
+
+#### `setPart(part, node, text)`
+
+> Stability: 1 - Experimental
+
+* `part` {number}
+* `node` {number}
+* `text` {string}
+* Returns: {void}
+
+**`Experimental`**
+
+Sets the slot a node's record holds a part in.
+
+#### `setRebuild(rebuild)`
+
+> Stability: 1 - Experimental
+
+* `rebuild` {object}
+* Returns: {void}
+
+**`Experimental`**
+
+Lets a release skip copying the columns for readers of nodes the text
+parses back to: such a reader parses the text again if it reads later.
+
+#### `setType(node, type)`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* `type` {number}
+* Returns: {void}
+
+**`Experimental`**
+
+Retypes a node whose record the new type reads the same, as an
+expression the parser then reads as a pattern.
+
+#### `setTypeEmpty(node, type)`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* `type` {number}
+* Returns: {void}
+
+**`Experimental`**
+
+Retypes a node whose record the new type lays out otherwise, as a `while`
+turned into a `for`: it keeps its id and gets an empty record of the new type.
+ `javascript.syntax` tree; unstable API
+
+#### `start(node)`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* Returns: {number}
+
+**`Experimental`**
+
+#### `textOf(part, node)`
+
+> Stability: 1 - Experimental
+
+* `part` {number}
+* `node` {number}
+* Returns: {string}
+
+**`Experimental`**
+
+#### `type(node)`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* Returns: {number}
+
+**`Experimental`**
+
+#### `value(node)`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* Returns: {string|number|bigint|boolean|RegExp|object}
+
+**`Experimental`**
+
+#### `writeChildren(node, out, at)`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* `out` {number[]}
+* `at` {number}
+* Returns: {number}
+
+**`Experimental`**
+
+Writes a node's children as `pushChildren` pushes them, from `at` on, so
+a walk can reuse one list as its stack without resizing it.
+
+***
+
 ## Class: `TokContext`
 
 **`Experimental`**
@@ -897,7 +1421,7 @@ tokenizer fast paths, import attributes and import phases (with acorn's
 
 ### Extends
 
-- {SyntaxParser}
+- {JavascriptSyntaxParser}
 
 ### Constructors
 
@@ -938,16 +1462,13 @@ tokenizer fast paths, import attributes and import phases (with acorn's
 * `keywords` {RegExp} 
 * `labels` {LabelLike[]} 
 * `lastTokEnd` {number} 
-* `lastTokEndLoc` {Position} 
 * `lastTokStart` {number} 
-* `lastTokStartLoc` {Position} 
 * `lineStart` {number} 
 * `options` {ResolvedOptionsSyntaxParser} 
 * `parsing` {boolean} Set by the parse entry points; a parser that only hands out tokens
 keeps its top-level scope and reads its contexts instead.
 * `pos` {number} 
 * `potentialArrowAt` {number} 
-* `potentialArrowInForAwait` {boolean} 
 * `privateNameStack` {any[]} 
 * `regexpState` {RegExpValidationState} 
 * `reservedWords` {RegExp} 
@@ -2621,7 +3142,7 @@ that the named-capture goal symbol was the right one.
 
 * `input` {string}
 * `options` {Partial}
-* Returns: {SyntaxParser}
+* Returns: {JavascriptSyntaxParser}
 
 **`Experimental`**
 
@@ -2861,7 +3382,7 @@ that the named-capture goal symbol was the right one.
 
 **`Experimental`**
 
-* Returns: {null|ColumnarSyntaxTree}
+* Returns: {null|SyntaxTree}
 
 ***
 
@@ -2898,7 +3419,7 @@ that the named-capture goal symbol was the right one.
 
 **`Experimental`**
 
-* `tree` {ColumnarSyntaxTree}
+* `tree` {SyntaxTree}
 * `input` {string}
 * Returns: {void}
 
@@ -2940,7 +3461,7 @@ that the named-capture goal symbol was the right one.
 
 **`Experimental`**
 
-* Returns: {null|ColumnarSyntaxTree}
+* Returns: {null|SyntaxTree}
 
 ***
 
@@ -2962,7 +3483,7 @@ that the named-capture goal symbol was the right one.
 
 **`Experimental`**
 
-* `tree` {ColumnarSyntaxTree}
+* `tree` {SyntaxTree}
 * `program` {number}
 * `input` {string}
 * `visitors` {CompiledVisitorBucket[]}
