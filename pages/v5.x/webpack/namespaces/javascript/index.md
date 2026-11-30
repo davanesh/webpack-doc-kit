@@ -605,7 +605,7 @@ methods take it: every parse walks a tree, so it is the id itself.
 
 #### `parse(source, state)`
 
-* `source` {string|Buffer|PreparsedAst}
+* `source` {string|Buffer|JsonObjectFs|JsonValueFs[]|object}
 * `state` {ParserState}
 * Returns: {ParserState}
 

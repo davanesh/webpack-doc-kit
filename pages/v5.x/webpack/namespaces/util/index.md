@@ -182,7 +182,7 @@ A subset of Set that offers sorting functionality
 
 #### C
 
-`C` = {unknown}
+`C` = {never}
 
 ### Constructors
 
@@ -194,7 +194,7 @@ A subset of Set that offers sorting functionality
 
 ###### C
 
-`C` = {unknown}
+`C` = {never}
 * `initialIterable` {Iterable}
 * `defaultSort` {SortFunction}
 * Returns: {SortableSet}

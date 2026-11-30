@@ -2477,7 +2477,7 @@ Returns a compiler watcher.
 
 ###### M
 
-`M` *extends* {WorkerModule} = {WorkerDefaultModule}
+`M` *extends* {Record} = {WorkerDefaultModule}
 * `workerPath` {string|URL}
 * `options` {WorkerOptions}
 * Returns: {Worker}
@@ -6330,7 +6330,7 @@ Updates the depth using the provided value.
 * `extractSourceMap` {boolean}
 * `factoryMeta` {FactoryMeta}
 * `generator` {Generator}
-* `generatorOptions` {GeneratorOptions}
+* `generatorOptions` {AssetGeneratorOptions|EmptyGeneratorOptions|CssGeneratorOptions|CssModuleGeneratorOptions|HtmlGeneratorOptions|JsonGeneratorOptions|object}
 * `hash` {string} Returns the hash of the module.
 * `hot` {boolean}
 * `id` {string|number} Returns the module id assigned by the chunk graph.
@@ -6350,7 +6350,7 @@ Updates the issuer using the provided value.
 * `optional` {boolean} 
 * `parent` {DependenciesBlock}
 * `parser` {Parser}
-* `parserOptions` {ParserOptions}
+* `parserOptions` {AssetParserOptions|EmptyParserOptions|CssParserOptions|CssModuleParserOptions|JavascriptParserOptions|JsonParserOptions|object}
 * `presentationalDependencies` {Dependency[]}
 * `profile` {ModuleProfile} 
 * `rawRequest` {string}
@@ -6923,7 +6923,7 @@ Applies the plugin by registering its hooks on the compiler.
 
 #### `parse(source, state)`
 
-* `source` {string|Buffer|PreparsedAst}
+* `source` {string|Buffer|JsonObjectFs|JsonValueFs[]|object}
 * `state` {ParserState}
 * Returns: {ParserState}
 
@@ -8375,7 +8375,7 @@ A plugin types its own fields by declaration merging: `declare module "webpack" 
 
 ### Properties
 
-* `webpackAST` {PreparsedAst} the AST webpack should parse instead of the source
+* `webpackAST` {JsonObjectFs|JsonValueFs[]|object} the AST webpack should parse instead of the source
 
 ***
 
@@ -8733,6 +8733,7 @@ A plugin types its own fields by declaration merging: `declare module "webpack" 
 * `exportsArgument` {string}
 * `isCircular` {boolean} true when the module is in a synchronous circular dependency chain
 * `moduleArgument` {string}
+* `nativeImportMeta` {boolean} module keeps an `import.meta` access as written, which only parses in a module
 * `specNamespaceObject` {boolean} the module hands out a spec Module Namespace Exotic Object
 * `strict` {boolean}
 * `topLevelDeclarations` {Set} top level declaration names
@@ -8829,6 +8830,23 @@ A plugin types its own fields by declaration merging: `declare module "webpack" 
 
 ***
 
+## Interface: `KnownHotUpdateManifest`
+
+The manifest a runtime downloads first in a hot update, sent as JSON; every download handler
+gets it whole, so a plugin adds a field here for its own handler.
+A plugin types its own fields by declaration merging: `declare module "webpack" { interface KnownHotUpdateManifest { myField?: MyType } }`.
+
+### Properties
+
+* `c` {ChunkId[]} the chunks the update changes
+* `css` {HotUpdateCssManifest} the CSS chunks the update removes and loads
+* `f` {ChunkId[]} the chunks the client must load so a module whose only loaded chunk left a runtime keeps an installed owner
+* `m` {ModuleId[]} the modules the update removes
+* `r` {ChunkId[]} the chunks the update removes
+* `s` {ModuleId[]} the unchanged modules the update ships for clients that lack them
+
+***
+
 ## Interface: `KnownHtmlModuleBuildInfo`
 
 Defines the build info properties specific to html modules.
@@ -8854,6 +8872,7 @@ A plugin types its own fields by declaration merging: `declare module "webpack" 
 * `moduleConcatenationRootBailout` {string} what rules the module out as a concatenation root, while it may still be an inner module
 * `needCreateRequire` {boolean} using in APIPlugin
 * `pureFunctions` {Set} names of locally declared functions known to be free of side effects
+* `topLevelReturn` {boolean} the module has a `return` at its top level, so it cannot be inlined unwrapped
 * `typeScriptRanges` {number[]} what a TypeScript module's parse skipped, as the syntax parser's `typeRanges`, which its generated code blanks
 * `usingPublicPathOverride` {boolean} module reassigns `__webpack_public_path__` at runtime, using in APIPlugin
 
@@ -9464,8 +9483,8 @@ A plugin types its own fields by declaration merging: `declare module "webpack" 
 ### Properties
 
 * `factoryMeta` {FactoryMeta} factory meta
-* `generatorOptions` {GeneratorOptions}
-* `parserOptions` {ParserOptions}
+* `generatorOptions` {AssetGeneratorOptions|EmptyGeneratorOptions|CssGeneratorOptions|CssModuleGeneratorOptions|HtmlGeneratorOptions|JsonGeneratorOptions|object}
+* `parserOptions` {AssetParserOptions|EmptyParserOptions|CssParserOptions|CssModuleParserOptions|JavascriptParserOptions|JsonParserOptions|object}
 * `resolveOptions` {ResolveOptionsWebpackOptions} resolve options
 
 ***
@@ -9849,7 +9868,7 @@ A rule description with conditions and effects for modules.
 * `enforce` {"pre"|"post"} Enforce this rule as pre or post step.
 * `exclude` {string|RegExp|RuleSetLogicalConditionsAbsolute|object|RuleSetConditionAbsolute[]} Shortcut for resource.exclude.
 * `extractSourceMap` {boolean} Enable/Disable extracting source map.
-* `generator` {object} The options for the module generator.
+* `generator` {AssetGeneratorOptions|EmptyGeneratorOptions|CssGeneratorOptions|CssModuleGeneratorOptions|HtmlGeneratorOptions|JsonGeneratorOptions|object} The options for the module generator.
 * `glob` {string|string[]} Match the module resource against glob patterns, `!` in front of a pattern excludes it. Combines with `test`, `include` and `exclude`.
 * `include` {string|RegExp|RuleSetLogicalConditionsAbsolute|RuleSetConditionAbsolute[]|object} Shortcut for resource.include.
 * `issuer` {string|RegExp|RuleSetLogicalConditionsAbsolute|RuleSetConditionAbsolute[]|object} Match the issuer of the module (The module pointing to this module).
@@ -9859,7 +9878,7 @@ A rule description with conditions and effects for modules.
 * `mimetype` {string|RegExp|RuleSetLogicalConditions|RuleSetCondition[]|object} Match module mimetype when load from Data URI.
 * `oneOf` {false|""|0|RuleSetRule[]} Only execute the first matching rule in this array.
 * `options` {string|object} Shortcut for use.options.
-* `parser` {object} Options for parsing.
+* `parser` {AssetParserOptions|EmptyParserOptions|CssParserOptions|CssModuleParserOptions|JavascriptParserOptions|JsonParserOptions|object} Options for parsing.
 * `phase` {string|RegExp|RuleSetLogicalConditions|RuleSetCondition[]|object} Match the import phase of the dependency.
 * `realResource` {string|RegExp|RuleSetLogicalConditionsAbsolute|RuleSetConditionAbsolute[]|object} Match the real resource path of the module.
 * `resolve` {ResolveOptionsWebpackOptions} Options for the resolver.
@@ -10300,6 +10319,7 @@ Plugin instance.
 
 ### Type Declaration
 
+* `classicWorker` {boolean}
 * `name` {string}
 * `worklet` {boolean}
 
@@ -11371,6 +11391,12 @@ Re-exports [KnownCssModuleBuildMeta](#knowncssmodulebuildmeta)
 ## `KnownExternalModuleBuildInfo`
 
 Re-exports [KnownExternalModuleBuildInfo](#knownexternalmodulebuildinfo)
+
+***
+
+## `KnownHotUpdateManifest`
+
+Re-exports [KnownHotUpdateManifest](#knownhotupdatemanifest)
 
 ***
 
