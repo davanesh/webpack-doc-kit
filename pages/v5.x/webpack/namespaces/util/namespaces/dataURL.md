@@ -35,6 +35,7 @@
 > **decodeDataURI**: {object}
 
 * `uri` {string}
+* `asText` {boolean}
 * Returns: {null|Buffer}
 
 ***

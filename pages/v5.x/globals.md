@@ -2928,7 +2928,7 @@ Returns warnings.
 
 ###### K
 
-`K` *extends* {"url"|"css-import"|"worker"|"entry"|"module-dependency"|"esm-import"|"provided"|"dynamic-import"|"esm-reexport"|"esm-export-specifier"|"esm-live-export"|"esm-side-effect-import"|"context-element"|"esm-bare-side-effect-import"|"esm-import-specifier"|"esm-evaluated-import-specifier"|"esm-compatibility"|"commonjs-require"|"commonjs-export-require"|"css-url"|"html-source"|"html-entry"|"html-inline-style"|"html-css-module"|"webassembly-import"|"webassembly-export-imported"|"sharing-request"|"local-module"|"static-exports"|"loader-import"|"css-icss-import"|"css-icss-export"}
+`K` *extends* {"url"|"css-import"|"worker"|"entry"|"module-dependency"|"esm-import"|"provided"|"dynamic-import"|"esm-reexport"|"esm-export-specifier"|"esm-live-export"|"esm-side-effect-import"|"context-element"|"esm-bare-side-effect-import"|"esm-import-specifier"|"esm-evaluated-import-specifier"|"esm-compatibility"|"commonjs-require"|"commonjs-export-require"|"import-meta-resolve"|"css-url"|"html-source"|"html-entry"|"html-inline-style"|"html-css-module"|"webassembly-import"|"webassembly-export-imported"|"sharing-request"|"local-module"|"static-exports"|"loader-import"|"css-icss-import"|"css-icss-export"}
 * `kind` {K}
 * Returns: {boolean}
 
@@ -8549,6 +8549,57 @@ Options object as provided by the user.
 
 ***
 
+## Interface: `ConfigurationArgv`
+
+### Indexable
+
+\[`index`: {string}\]: {ConfigurationArgvValue}
+
+### Properties
+
+* `env` {ConfigurationEnv}
+
+***
+
+## Interface: `ConfigurationEnv`
+
+The first argument of a function style configuration: the values webpack-cli
+sets by the command it runs (`WEBPACK_BUNDLE` and `WEBPACK_BUILD` for
+`webpack bundle`/`build`, `WEBPACK_WATCH` for `watch` and `--watch`,
+`WEBPACK_SERVE` for `serve`) and the `--env` ones.
+A configuration types its own `--env` names by declaration merging: `declare module "webpack" { interface ConfigurationEnv { production?: boolean } }`.
+
+### Indexable
+
+\[`index`: {string}\]: {ConfigurationEnvValue}
+
+### Properties
+
+* `WEBPACK_BUILD` {boolean}
+* `WEBPACK_BUNDLE` {boolean}
+* `WEBPACK_SERVE` {boolean}
+* `WEBPACK_WATCH` {boolean}
+
+***
+
+## Interface: `ConfigurationFactory(env, argv)`
+
+### Type Parameters
+
+#### E
+
+`E` = {exports.ConfigurationEnv}
+
+#### A
+
+`A` = {ConfigurationArgv}
+
+* `env` {E}
+* `argv` {A}
+* Returns: {MaybePromise}
+
+***
+
 ## Interface: `EntryObject`
 
 ### Indexable
@@ -8855,6 +8906,7 @@ A plugin types its own fields by declaration merging: `declare module "webpack" 
 ### Properties
 
 * `baseUrlPrefix` {string} `../` per `<base href>` path segment, prepended to the auto-public-path undo path so a relative base doesn't misdirect bundled URLs
+* `bom` {boolean} true when the page's source starts with a UTF-8 byte order mark, which its emitted file keeps
 * `encoding` {string} the page's encoding when not UTF-8, which its emitted file is written in (see `documentEncoding`)
 * `htmlEntries` {Record} entries collected from the document, grouped by kind
 
@@ -10267,16 +10319,6 @@ Plugin instance.
 
 ***
 
-## Type: `ConfigurationFactory`
-
-> **ConfigurationFactory** = {object}
-
-* `env` {Record}
-* `argv` {Record}
-* Returns: {MaybePromise}
-
-***
-
 ## Type: `ContextModuleBuildInfo`
 
 > **ContextModuleBuildInfo** = {exports.KnownBuildInfo|Record|exports.KnownContextModuleBuildInfo}
@@ -10297,7 +10339,7 @@ Plugin instance.
 
 ## Type: `DefineConfigInput`
 
-> **DefineConfigInput** = {Configuration|MultiConfiguration|object|object[]|Promise}
+> **DefineConfigInput** = {Configuration|MultiConfiguration|ConfigurationFactoryDefineConfigObject_1|ConfigurationFactoryDefineConfigObject_1[]|Promise}
 
 ***
 
@@ -10780,13 +10822,7 @@ Plugin instance.
 
 ## `defineConfig`
 
-> `const` **defineConfig**: {object}
-
-#### T
-
-`T` *extends* {DefineConfigInput}
-* `config` {T}
-* Returns: {T}
+> `const` **defineConfig**: {_functionDefineConfig}
 
 ***
 
@@ -11007,6 +11043,18 @@ Re-exports [ConcatenationScope](#concatenationscope)
 ## `Configuration`
 
 Re-exports [Configuration](#configuration)
+
+***
+
+## `ConfigurationArgv`
+
+Re-exports [ConfigurationArgv](#configurationargv)
+
+***
+
+## `ConfigurationEnv`
+
+Re-exports [ConfigurationEnv](#configurationenv)
 
 ***
 

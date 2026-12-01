@@ -807,6 +807,10 @@ id from 1, `0` is no node, and it reads as the CSS and HTML paths do.
 
 **`Experimental`**
 
+### Properties
+
+* `size` {number} 
+
 ### Methods
 
 #### `add(type, start, end)`
@@ -1137,6 +1141,20 @@ for code that still reads one.
 The columns a reader of this tree's nodes keeps reading after the tree is
 released and reused: a release copies them for it, as for a lazy object.
 
+#### `place(first, last, offset)`
+
+> Stability: 1 - Experimental
+
+* `first` {number}
+* `last` {number}
+* `offset` {number}
+* Returns: {void}
+
+**`Experimental`**
+
+Places nodes the editor parsed at one offset of the input, so a node
+written nowhere in it starts and ends where it was put.
+
 #### `pushChildren(node, out)`
 
 > Stability: 1 - Experimental
@@ -1262,6 +1280,22 @@ expression the parser then reads as a pattern.
 Retypes a node whose record the new type lays out otherwise, as a `while`
 turned into a `for`: it keeps its id and gets an empty record of the new type.
  `javascript.syntax` tree; unstable API
+
+#### `spliceList(node, field, index, removeCount, items)`
+
+> Stability: 1 - Experimental
+
+* `node` {number}
+* `field` {number}
+* `index` {number}
+* `removeCount` {number}
+* `items` {number[]}
+* Returns: {void}
+
+**`Experimental`**
+
+Replaces `removeCount` items of a node's list field from `index` with
+`items`, in place where the list shrinks or ends the item column.
 
 #### `start(node)`
 

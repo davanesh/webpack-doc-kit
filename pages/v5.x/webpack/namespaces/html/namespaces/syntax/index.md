@@ -43,6 +43,7 @@ new HtmlSourceProcessor().use({ [NodeType.Element]: (path) => {}, [NodeType.Comm
 
 * `declineDeferredWrites` {object} 
 * `deferredWrite` {object} 
+* `EditContext` {EditContext} 
 * `PrintContext` {PrintContext} 
 
 ### Methods

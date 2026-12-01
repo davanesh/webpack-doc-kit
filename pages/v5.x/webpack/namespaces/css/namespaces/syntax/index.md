@@ -46,6 +46,7 @@ new CssSourceProcessor().use({ [NodeType.AtRule]: (path) => {} }).process(source
 
 * `declineDeferredWrites` {object} 
 * `deferredWrite` {object} 
+* `EditContext` {EditContext} 
 * `PrintContext` {PrintContext} 
 
 ### Methods

@@ -12,13 +12,7 @@
 
 ## `defineConfig`
 
-> `const` **defineConfig**: {object}
-
-#### T
-
-`T` *extends* {DefineConfigInput}
-* `config` {T}
-* Returns: {T}
+> `const` **defineConfig**: {_functionDefineConfig}
 
 ***
 

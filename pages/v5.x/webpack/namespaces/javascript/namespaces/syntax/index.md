@@ -47,6 +47,7 @@ new JavascriptSourceProcessor().use({ [NodeType.CallExpression]: (path) => {} })
 
 * `declineDeferredWrites` {object} 
 * `deferredWrite` {object} 
+* `EditContext` {EditContext} 
 * `PrintContext` {PrintContext} 
 
 ### Methods
