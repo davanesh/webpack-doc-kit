@@ -794,6 +794,13 @@ Pre walk while statement.
 
 Pre walk with statement.
 
+#### `readsText()`
+
+* Returns: {boolean}
+
+Whether this parser reads its source as text, so a source fetched with a declared
+charset (as a `data:` URI's) is decoded to UTF-8 for it rather than kept as bytes.
+
 #### `setAsiPosition(pos)`
 
 * `pos` {number}

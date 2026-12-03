@@ -78,6 +78,9 @@ of `CssModulesPlugin.getChunkFilenameTemplate`.
 
 ## `xmlMinify(input[, sourceMap][, minimizerOptions])`
 
+#### T
+
+`T` *extends* {string|Buffer}
 * `input` {object}
 * `sourceMap` {RawSourceMap}
 * `minimizerOptions` {OptimizationMinimizeXml|object}

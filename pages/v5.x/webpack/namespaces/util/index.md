@@ -32,8 +32,8 @@ Iteration methods deopts to normal Set performance until clear is called again (
 * `iterable` {Iterable}
 * Returns: {LazySet}
 
-Seeds the set with an optional iterable while preparing internal queues for
-deferred merges.
+Seeds the set with an optional iterable while preparing the internal queue
+for deferred merges.
 
 ### Properties
 
@@ -60,13 +60,14 @@ Adds a single item immediately to the concrete backing set.
 * Returns: {LazySet}
 
 Queues another iterable or lazy set for later merging so large bulk adds
-can stay cheap until the set is read.
+can stay cheap until the set is read. A lazy set is queued by what it holds
+now, so later additions to it are not seen.
 
 #### `clear()`
 
 * Returns: {void}
 
-Removes all items and clears every deferred merge queue.
+Removes all items and clears the deferred merge queue.
 
 #### `delete(value)`
 

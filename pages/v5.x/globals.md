@@ -6929,6 +6929,13 @@ Applies the plugin by registering its hooks on the compiler.
 
 Parses the provided source and updates the parser state.
 
+#### `readsText()`
+
+* Returns: {boolean}
+
+Whether this parser reads its source as text, so a source fetched with a declared
+charset (as a `data:` URI's) is decoded to UTF-8 for it rather than kept as bytes.
+
 ***
 
 ## Class: `PlatformPlugin`
@@ -8737,6 +8744,7 @@ A plugin types its own fields by declaration merging: `declare module "webpack" 
 * `development` {boolean} true, when asset is only used for development and doesn't count towards user-facing assets
 * `fullhash` {string|string[]} the value(s) of the full hash used for this asset
 * `hotModuleReplacement` {boolean} true, when asset ships data for updating an existing application (HMR)
+* `htmlPageEmittedName` {string} the name a content-hashed HTML page was emitted as, kept until `RealContentHashPlugin` has renamed it
 * `immutable` {boolean} true, if the asset can be long term cached forever (contains a hash)
 * `javascriptModule` {boolean} true, when asset is javascript and an ESM
 * `manifest` {boolean} true, when file is a manifest

@@ -25,6 +25,22 @@
 
 ***
 
+## `supportsBinary`
+
+> **supportsBinary**: {object}
+
+* Returns: {boolean}
+
+***
+
+## `supportsWorker`
+
+> **supportsWorker**: {object}
+
+* Returns: {boolean}
+
+***
+
 ## `supportsWorkerThreads`
 
 > **supportsWorkerThreads**: {object}
