@@ -3208,6 +3208,7 @@ that the named-capture goal symbol was the right one.
 **`Experimental`**
 
 * `source` {string}
+* `options` {object}
 * Returns: {Set}
 
 ***
@@ -3219,6 +3220,7 @@ that the named-capture goal symbol was the right one.
 **`Experimental`**
 
 * `source` {string}
+* `options` {object}
 * Returns: {Map}
 
 ***
@@ -3417,6 +3419,17 @@ that the named-capture goal symbol was the right one.
 **`Experimental`**
 
 * Returns: {null|SyntaxTree}
+
+***
+
+## `parseErrorCode`
+
+> **parseErrorCode**: {object}
+
+**`Experimental`**
+
+* `message` {string}
+* Returns: {string}
 
 ***
 

@@ -72,7 +72,7 @@ Creates an ignored module.
 
 #### `deserialize(context)`
 
-* `context` {ObjectDeserializerContextObjectMiddlewareObject_3}
+* `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
 * Returns: {void}
 
 Restores this instance from the provided deserializer context.
@@ -159,7 +159,7 @@ Returns whether this dependency is of the given kind; a subclass is every kind i
 
 #### `serialize(__namedParameters)`
 
-* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_4}
+* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
 * Returns: {void}
 
 Serializes this instance into the provided serializer context.
@@ -297,7 +297,7 @@ Creates an ignored module.
 
 #### `deserialize(context)`
 
-* `context` {ObjectDeserializerContextObjectMiddlewareObject_3}
+* `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
 * Returns: {void}
 
 Restores this instance from the provided deserializer context.
@@ -384,7 +384,7 @@ Returns whether this dependency is of the given kind; a subclass is every kind i
 
 #### `serialize(__namedParameters)`
 
-* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_4}
+* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
 * Returns: {void}
 
 Serializes this instance into the provided serializer context.
@@ -529,7 +529,7 @@ Creates an ignored module.
 
 #### `deserialize(context)`
 
-* `context` {ObjectDeserializerContextObjectMiddlewareObject_3}
+* `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
 * Returns: {void}
 
 Restores this instance from the provided deserializer context.
@@ -647,7 +647,7 @@ Returns whether this dependency is of the given kind; a subclass is every kind i
 
 #### `serialize(__namedParameters)`
 
-* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_4}
+* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
 * Returns: {void}
 
 Serializes this instance into the provided serializer context.
@@ -791,7 +791,7 @@ Creates an ignored module.
 
 #### `deserialize(context)`
 
-* `context` {ObjectDeserializerContextObjectMiddlewareObject_3}
+* `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
 * Returns: {void}
 
 Restores this instance from the provided deserializer context.
@@ -878,7 +878,7 @@ Returns whether this dependency is of the given kind; a subclass is every kind i
 
 #### `serialize(__namedParameters)`
 
-* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_4}
+* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
 * Returns: {void}
 
 Serializes this instance into the provided serializer context.
@@ -1013,7 +1013,7 @@ Creates an ignored module.
 
 #### `deserialize(context)`
 
-* `context` {ObjectDeserializerContextObjectMiddlewareObject_3}
+* `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
 * Returns: {void}
 
 Restores this instance from the provided deserializer context.
@@ -1100,7 +1100,7 @@ Returns whether this dependency is of the given kind; a subclass is every kind i
 
 #### `serialize(__namedParameters)`
 
-* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_4}
+* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
 * Returns: {void}
 
 Serializes this instance into the provided serializer context.
@@ -1236,7 +1236,7 @@ Creates an ignored module.
 
 #### `deserialize(context)`
 
-* `context` {ObjectDeserializerContextObjectMiddlewareObject_3}
+* `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
 * Returns: {void}
 
 Restores this instance from the provided deserializer context.
@@ -1323,7 +1323,7 @@ Returns whether this dependency is of the given kind; a subclass is every kind i
 
 #### `serialize(__namedParameters)`
 
-* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_4}
+* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
 * Returns: {void}
 
 Serializes this instance into the provided serializer context.

@@ -31,6 +31,6 @@
 > `const` **processArguments**: {object}
 
 * `args` {Flags}
-* `config` {ObjectConfiguration}
+* `config` {Configuration}
 * `values` {Values}
 * Returns: {null|Problem[]}

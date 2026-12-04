@@ -774,6 +774,19 @@ for the sites that discard whitespace tokens. No-op while a token is cached.
 
 ***
 
+## `tokenize`
+
+> **tokenize**: {object}
+
+**`Experimental`**
+
+* `input` {string}
+* `pos` {number}
+* `callbacks` {CssTokenCallbacks}
+* Returns: {number}
+
+***
+
 ## `toLowerCaseIfNeeded`
 
 > **toLowerCaseIfNeeded**: {object}

@@ -203,7 +203,7 @@ Generates code and runtime requirements for this module.
 
 #### `deserialize(context)`
 
-* `context` {ObjectDeserializerContextObjectMiddlewareObject_3}
+* `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
 * Returns: {void}
 
 Restores this instance from the provided deserializer context.
@@ -490,7 +490,7 @@ Removes dependency.
 
 #### `serialize(__namedParameters)`
 
-* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_4}
+* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
 * Returns: {void}
 
 Serializes this instance into the provided serializer context.
@@ -748,7 +748,7 @@ Generates code and runtime requirements for this module.
 
 #### `deserialize(context)`
 
-* `context` {ObjectDeserializerContextObjectMiddlewareObject_3}
+* `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
 * Returns: {void}
 
 Restores this instance from the provided deserializer context.
@@ -1042,7 +1042,7 @@ Removes dependency.
 
 #### `serialize(__namedParameters)`
 
-* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_4}
+* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
 * Returns: {void}
 
 Serializes this instance into the provided serializer context.
@@ -1299,7 +1299,7 @@ Generates code and runtime requirements for this module.
 
 #### `deserialize(context)`
 
-* `context` {ObjectDeserializerContextObjectMiddlewareObject_3}
+* `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
 * Returns: {void}
 
 Restores this instance from the provided deserializer context.
@@ -1586,7 +1586,7 @@ Removes dependency.
 
 #### `serialize(__namedParameters)`
 
-* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_4}
+* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
 * Returns: {void}
 
 Serializes this instance into the provided serializer context.

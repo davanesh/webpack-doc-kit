@@ -90,7 +90,7 @@ Clear dependencies and blocks.
 
 #### `deserialize(context)`
 
-* `context` {ObjectDeserializerContextObjectMiddlewareObject_3}
+* `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
 * Returns: {void}
 
 Restores this instance from the provided deserializer context.
@@ -114,7 +114,7 @@ Removes dependency.
 
 #### `serialize(__namedParameters)`
 
-* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_4}
+* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
 * Returns: {void}
 
 Serializes this instance into the provided serializer context.
@@ -2849,7 +2849,7 @@ Creates an ignored module.
 
 #### `deserialize(context)`
 
-* `context` {ObjectDeserializerContextObjectMiddlewareObject_3}
+* `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
 * Returns: {void}
 
 Restores this instance from the provided deserializer context.
@@ -2936,7 +2936,7 @@ Returns whether this dependency is of the given kind; a subclass is every kind i
 
 #### `serialize(__namedParameters)`
 
-* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_4}
+* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
 * Returns: {void}
 
 Serializes this instance into the provided serializer context.
@@ -3776,7 +3776,7 @@ Generates code and runtime requirements for this module.
 
 #### `deserialize(context)`
 
-* `context` {ObjectDeserializerContextObjectMiddlewareObject_3}
+* `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
 * Returns: {void}
 
 Restores this instance from the provided deserializer context.
@@ -4059,7 +4059,7 @@ restore unsafe cache data
 
 #### `serialize(__namedParameters)`
 
-* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_4}
+* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
 * Returns: {void}
 
 Serializes this instance into the provided serializer context.
@@ -4684,7 +4684,7 @@ Creates an instance of InitFragment.
 
 #### `deserialize(context)`
 
-* `context` {ObjectDeserializerContextObjectMiddlewareObject_3}
+* `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
 * Returns: {void}
 
 Restores this instance from the provided deserializer context.
@@ -4705,7 +4705,7 @@ Returns the source code that will be included at the end of the module.
 
 #### `serialize(context)`
 
-* `context` {ObjectSerializerContextObjectMiddlewareObject_4}
+* `context` {ObjectSerializerContextObjectMiddlewareObject_2}
 * Returns: {void}
 
 Serializes this instance into the provided serializer context.
@@ -5122,7 +5122,7 @@ Generates code and runtime requirements for this module.
 
 #### `deserialize(context)`
 
-* `context` {ObjectDeserializerContextObjectMiddlewareObject_3}
+* `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
 * Returns: {void}
 
 Restores this instance from the provided deserializer context.
@@ -5390,7 +5390,7 @@ Removes dependency.
 
 #### `serialize(__namedParameters)`
 
-* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_4}
+* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
 * Returns: {void}
 
 Serializes this instance into the provided serializer context.
@@ -6077,14 +6077,14 @@ not capture any frames.
 
 #### `deserialize(context)`
 
-* `context` {ObjectDeserializerContextObjectMiddlewareObject_3}
+* `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
 * Returns: {void}
 
 Restores this instance from the provided deserializer context.
 
 #### `serialize(__namedParameters)`
 
-* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_4}
+* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
 * Returns: {void}
 
 Serializes this instance into the provided serializer context.
@@ -6509,7 +6509,7 @@ Generates code and runtime requirements for this module.
 
 #### `deserialize(context)`
 
-* `context` {ObjectDeserializerContextObjectMiddlewareObject_3}
+* `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
 * Returns: {void}
 
 Restores this instance from the provided deserializer context.
@@ -6803,7 +6803,7 @@ restore unsafe cache data
 
 #### `serialize(__namedParameters)`
 
-* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_4}
+* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
 * Returns: {void}
 
 Serializes this instance into the provided serializer context.
@@ -6851,7 +6851,7 @@ Updates the hash with the data contributed by this instance.
 
 #### Static method: `deserialize(context)`
 
-* `context` {ObjectDeserializerContextObjectMiddlewareObject_3}
+* `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
 * Returns: {NormalModule}
 
 #### Static method: `getCompilationHooks(compilation)`
@@ -7417,7 +7417,7 @@ Generates code and runtime requirements for this module.
 
 #### `deserialize(context)`
 
-* `context` {ObjectDeserializerContextObjectMiddlewareObject_3}
+* `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
 * Returns: {void}
 
 Restores this instance from the provided deserializer context.
@@ -7704,7 +7704,7 @@ Removes dependency.
 
 #### `serialize(__namedParameters)`
 
-* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_4}
+* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
 * Returns: {void}
 
 Serializes this instance into the provided serializer context.
@@ -8131,14 +8131,14 @@ not capture any frames.
 
 #### `deserialize(context)`
 
-* `context` {ObjectDeserializerContextObjectMiddlewareObject_3}
+* `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
 * Returns: {void}
 
 Restores this instance from the provided deserializer context.
 
 #### `serialize(__namedParameters)`
 
-* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_4}
+* `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
 * Returns: {void}
 
 Serializes this instance into the provided serializer context.
@@ -8809,7 +8809,7 @@ A plugin types its own fields by declaration merging: `declare module "webpack" 
 ### Properties
 
 * `async` {boolean}
-* `defaultObject` {false|"redirect-warn"|"redirect"}
+* `defaultObject` {false|"redirect"|"redirect-warn"}
 * `exportsType` {"default"|"namespace"|"dynamic"|"flagged"}
 * `needIdInConcatenation` {boolean} true when the module keeps its own id after concatenation into another module, so id assignment and hot module replacement records still track it
 * `sideEffectFree` {boolean}
@@ -9609,6 +9609,17 @@ The loader-authoring types, re-exported here because this file is what
 
 ***
 
+## Interface: `ManifestObjectKnown`
+
+The manifest object.
+
+### Properties
+
+* `assets` {Record} Contains the names of assets.
+* `entrypoints` {Record} Contains the names of entrypoints.
+
+***
+
 ## Interface: `MemoryCacheOptions`
 
 Options object for in-memory caching.
@@ -9670,6 +9681,48 @@ A plugin applied to the MultiCompiler itself rather than to each child.
 
 ***
 
+## Interface: `ObjectDeserializerContext`
+
+Defines the object deserializer context type used by this module.
+`T` is the tuple of values read in order: `read` returns the head, and `rest`
+re-types the same context to `Tail<T>` so successive reads stay positional.
+
+### Type Parameters
+
+#### T
+
+`T` = {ReadonlyArray}
+
+### Properties
+
+* `read` {object}
+* `rest` {ObjectDeserializerContextObjectMiddlewareObject_1}
+* `setCircularReference` {object}
+
+***
+
+## Interface: `ObjectSerializerContext`
+
+Defines the object serializer context type used by this module.
+`T` is the tuple of values written in order; each `write` consumes the head.
+
+### Type Parameters
+
+#### T
+
+`T` = {ReadonlyArray}
+
+### Properties
+
+* `rollback` {object}
+* `setCircularReference` {object}
+* `snapshot` {object}
+* `write` {object}
+* `writeLazy` {object}
+* `writeSeparate` {object}
+
+***
+
 ## Interface: `OutputFileSystem`
 
 Defines the output file system type used by this module.
@@ -9687,6 +9740,7 @@ Defines the output file system type used by this module.
 * `readlink` {ReadlinkFs}
 * `realpath` {RealPathFs}
 * `relative` {object}
+* `rename` {object}
 * `rmdir` {object}
 * `stat` {StatFs}
 * `symlink` {object}
@@ -10546,18 +10600,6 @@ Plugin instance.
 ## Type: `NormalModuleBuildInfo`
 
 > **NormalModuleBuildInfo** = {exports.KnownBuildInfo|Record|exports.KnownNormalModuleBuildInfo}
-
-***
-
-## Type: `ObjectDeserializerContext`
-
-> **ObjectDeserializerContext** = {ObjectDeserializerContextObjectMiddlewareObject_2}
-
-***
-
-## Type: `ObjectSerializerContext`
-
-> **ObjectSerializerContext** = {ObjectSerializerContextObjectMiddlewareObject_3}
 
 ***
 
@@ -11699,6 +11741,12 @@ Re-exports [LoaderOptionsPlugin](#loaderoptionsplugin)
 ## `LoaderTargetPlugin`
 
 Re-exports [LoaderTargetPlugin](#loadertargetplugin)
+
+***
+
+## `ManifestObjectKnown`
+
+Re-exports [ManifestObjectKnown](#manifestobjectknown)
 
 ***
 
