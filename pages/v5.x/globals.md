@@ -6359,6 +6359,7 @@ Updates the issuer using the provided value.
 * `resolveOptions` {ResolveOptionsWebpackOptions}
 * `resource` {string}
 * `resourceResolveData` {ResourceSchemeData|Partial}
+* `threads` {boolean}
 * `type` {string}
 * `usedExports` {boolean|SortableSet} 
 * `userRequest` {string}
@@ -6923,7 +6924,7 @@ Applies the plugin by registering its hooks on the compiler.
 
 #### `parse(source, state)`
 
-* `source` {string|Buffer|JsonObjectFs|JsonValueFs[]|object}
+* `source` {string|Buffer|object|JsonObjectFs|JsonValueFs[]}
 * `state` {ParserState}
 * Returns: {ParserState}
 
@@ -8382,7 +8383,7 @@ A plugin types its own fields by declaration merging: `declare module "webpack" 
 
 ### Properties
 
-* `webpackAST` {JsonObjectFs|JsonValueFs[]|object} the AST webpack should parse instead of the source
+* `webpackAST` {object|JsonObjectFs|JsonValueFs[]} the AST webpack should parse instead of the source
 
 ***
 
@@ -8980,6 +8981,14 @@ A plugin types its own fields by declaration merging: `declare module "webpack" 
 
 ***
 
+## Interface: `KnownLoaderData`
+
+What a loader keeps between its pitch and normal phase, by key. webpack keeps
+none of its own, so it starts empty, which only an interface can be.
+A loader types its own keys by declaration merging: `declare module "webpack" { interface KnownLoaderData { myKey?: MyType } }`.
+
+***
+
 ## Interface: `KnownMeta`
 
 Defines the known meta type used by this module.
@@ -9074,6 +9083,18 @@ A plugin types its own fields by declaration merging: `declare module "webpack" 
 * `current` {NormalModule}
 * `options` {WebpackOptionsNormalizedWithDefaults}
 * `source` {string|Buffer}
+
+***
+
+## Interface: `KnownPreparsedAsts`
+
+The sources a loader can hand webpack already parsed, as `webpackAST`, by the parser that reads them.
+A plugin adds its parser's by declaration merging: `declare module "webpack" { interface KnownPreparsedAsts { myParser: MyAst } }`.
+
+### Properties
+
+* `javascript` {object} the ESTree program `JavascriptParser` walks (acorn's included), with its comments
+* `json` {JsonObjectFs|JsonValueFs[]} the data `JsonParser` reads
 
 ***
 
@@ -9532,6 +9553,21 @@ A plugin types its own fields by declaration merging: `declare module "webpack" 
 ### Properties
 
 * `jsIncompatibleExports` {Record}
+
+***
+
+## Interface: `KnownTagDataTypes`
+
+The data webpack's own plugins tag variables with, one property per kind of tag.
+A plugin types its own tag data by declaration merging: `declare module "webpack" { interface KnownTagDataTypes { myTag: MyData } }`.
+
+### Properties
+
+* `commonjsImport` {CommonJsImportSettings} settings of a CommonJS `require` binding
+* `compatibility` {CompatibilitySettings} a declaration renamed to avoid a clash with webpack's runtime names
+* `esm` {ESMSettings} settings of an ESM import binding
+* `import` {ImportSettings} settings of a binding of a dynamic `import()`
+* `topLevelSymbol` {TopLevelSymbol} a top level declaration tracked by the inner graph
 
 ***
 
@@ -10003,6 +10039,7 @@ A rule description with conditions and effects for modules.
 * `scheme` {string|RegExp|RuleSetLogicalConditions|RuleSetCondition[]|object} Match module scheme.
 * `sideEffects` {boolean} Flags a module as with or without side effects.
 * `test` {string|RegExp|RuleSetLogicalConditionsAbsolute|RuleSetConditionAbsolute[]|object} Shortcut for resource.test.
+* `threads` {boolean} Whether this rule's loader chain runs in a worker thread when `experiments.threads` is on (default: false). Set `true` to move the chain off the main thread; a later matching rule can set it back to `false`.
 * `type` {string} Module type to use for the module.
 * `use` {string|RuleSetUseFunction|string|false|0|RuleSetUseFunction|object[]|object} Modifiers applied to the module when rule is matched.
 * `with` {object} Match on import attributes of the dependency.
@@ -11528,6 +11565,12 @@ Re-exports [KnownJsonModuleBuildInfo](#knownjsonmodulebuildinfo)
 
 ***
 
+## `KnownLoaderData`
+
+Re-exports [KnownLoaderData](#knownloaderdata)
+
+***
+
 ## `KnownMeta`
 
 Re-exports [KnownMeta](#knownmeta)
@@ -11549,6 +11592,12 @@ Re-exports [KnownNormalModuleBuildInfo](#knownnormalmodulebuildinfo)
 ## `KnownParserState`
 
 Re-exports [KnownParserState](#knownparserstate)
+
+***
+
+## `KnownPreparsedAsts`
+
+Re-exports [KnownPreparsedAsts](#knownpreparsedasts)
 
 ***
 
@@ -11681,6 +11730,12 @@ Re-exports [KnownStatsProfile](#knownstatsprofile)
 ## `KnownSyncWasmModuleBuildMeta`
 
 Re-exports [KnownSyncWasmModuleBuildMeta](#knownsyncwasmmodulebuildmeta)
+
+***
+
+## `KnownTagDataTypes`
+
+Re-exports [KnownTagDataTypes](#knowntagdatatypes)
 
 ***
 

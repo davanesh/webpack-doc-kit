@@ -67,7 +67,7 @@ Creates an instance of JavascriptParser.
 ### Properties
 
 * `comments` {CommentJavascriptParser[]}
-* `currentTagData` {object|TopLevelSymbol|ESMSettings|ImportSettings|CommonJsImportSettings|CompatibilitySettings}
+* `currentTagData` {TagData}
 * `destructuringAssignmentProperties` {WeakMap}
 * `hooks` {Readonly}
 * `magicCommentContext` {Context}
@@ -605,7 +605,7 @@ methods take it: every parse walks a tree, so it is the id itself.
 
 #### `parse(source, state)`
 
-* `source` {string|Buffer|JsonObjectFs|JsonValueFs[]|object}
+* `source` {string|Buffer|object|JsonObjectFs|JsonValueFs[]}
 * `state` {ParserState}
 * Returns: {ParserState}
 
