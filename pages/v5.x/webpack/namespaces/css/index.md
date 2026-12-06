@@ -78,6 +78,16 @@ Gets chunk filename template.
 The css-carrying chunks of `chunks`, in the order their rules cascade -
 the order a `<link rel="stylesheet">` per chunk has to be written in.
 
+#### Static method: `markNonUtf8PageEntrypoint(compilation, name, utf16)`
+
+* `compilation` {Compilation}
+* `name` {string}
+* `utf16` {boolean}
+* Returns: {void}
+
+Marks an entrypoint as loaded by a page not in UTF-8, so its stylesheets
+say they are UTF-8 where that page would read them otherwise.
+
 #### Static method: `renderModule(module, renderContext, hooks)`
 
 * `module` {CssModule}

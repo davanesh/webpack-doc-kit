@@ -2036,7 +2036,9 @@ Processes the provided file.
 * `callback` {object}
 * Returns: {void}
 
-Processes the provided module.
+Processes the provided module. A caller names the type of its exports on
+the callback, as in `(err, result?: ExecuteModuleResult<MyExports> | null) => {}`;
+the method itself stays non-generic, so code replacing it keeps its types.
 
 #### `factorizeModule(options, callback)`
 
@@ -8616,6 +8618,29 @@ A configuration types its own `--env` names by declaration merging: `declare mod
 
 ***
 
+## Interface: `ExecuteModuleResult`
+
+Defines the execute module result type used by this module.
+
+### Type Parameters
+
+#### E
+
+`E` = {any}
+
+### Properties
+
+* `assets` {Map}
+* `buildDependencies` {LazySet}
+* `cacheable` {boolean}
+* `contextDependencies` {LazySet}
+* `exports` {E}
+* `fileDependencies` {LazySet}
+* `missingDependencies` {LazySet}
+* `notCacheableReasons` {string[]} reasons why the executed modules are not cacheable
+
+***
+
 ## Interface: `ExternalItemFunctionData`
 
 Defines the external item function data type used by this module.
@@ -8863,6 +8888,8 @@ A plugin types its own fields by declaration merging: `declare module "webpack" 
 
 * `charset` {string} charset at-rule
 * `cssData` {CssData}
+* `declaresLayers` {true} a `@layer` rule or a wrapping layer declares a cascade layer, so a layer statement can't move ahead of it
+* `layerStatementsOnly` {true} every top-level rule is a `@layer` statement (or `@charset`) and nothing wraps them, so they may go ahead of an `@import`
 * `openAtEnd` {true} the source ends inside a comment, string or block
 
 ***
@@ -11292,6 +11319,12 @@ Re-exports [EvalDevToolModulePlugin](#evaldevtoolmoduleplugin)
 ## `EvalSourceMapDevToolPlugin`
 
 Re-exports [EvalSourceMapDevToolPlugin](#evalsourcemapdevtoolplugin)
+
+***
+
+## `ExecuteModuleResult`
+
+Re-exports [ExecuteModuleResult](#executemoduleresult)
 
 ***
 
