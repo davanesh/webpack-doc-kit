@@ -201,6 +201,15 @@ removes all warnings and errors
 
 Generates code and runtime requirements for this module.
 
+#### `deferrableCodeGeneration(context)`
+
+* `context` {CodeGenerationContext}
+* Returns: {CodeGenerationResult|Promise}
+
+Generates code like `codeGeneration`, or returns a promise of a function
+that finishes the result, for work the module sends to threads.
+`Compilation` calls this one.
+
 #### `deserialize(context)`
 
 * `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
@@ -745,6 +754,15 @@ removes all warnings and errors
 * Returns: {CodeGenerationResult}
 
 Generates code and runtime requirements for this module.
+
+#### `deferrableCodeGeneration(context)`
+
+* `context` {CodeGenerationContext}
+* Returns: {CodeGenerationResult|Promise}
+
+Generates code like `codeGeneration`, or returns a promise of a function
+that finishes the result, for work the module sends to threads.
+`Compilation` calls this one.
 
 #### `deserialize(context)`
 
@@ -1296,6 +1314,15 @@ removes all warnings and errors
 * Returns: {CodeGenerationResult}
 
 Generates code and runtime requirements for this module.
+
+#### `deferrableCodeGeneration(context)`
+
+* `context` {CodeGenerationContext}
+* Returns: {CodeGenerationResult|Promise}
+
+Generates code like `codeGeneration`, or returns a promise of a function
+that finishes the result, for work the module sends to threads.
+`Compilation` calls this one.
 
 #### `deserialize(context)`
 

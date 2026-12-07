@@ -1307,6 +1307,24 @@ Walk yield expression.
 
 Whether a definition is a variable rather than a free name or a scope.
 
+#### Static method: `parseScopesBatch(items)`
+
+* `items` {string|ScopeParseOptions[]}
+* Returns: {ScopeLogData[]}
+
+Runs [JavascriptParser.parseScopesForThread](#parsescopesforthread) over a batch, in one
+thread job: one job per module would cost more than the parse it saves.
+
+#### Static method: `parseScopesForThread(code, options)`
+
+* `code` {string}
+* `options` {ScopeParseOptions}
+* Returns: {ScopeLogData}
+
+Parses a concatenated module's generated code for its scopes on a thread,
+and returns the scope log the parse wrote: plain arrays, which the main
+thread turns into the scope tree without parsing again.
+
 ***
 
 ## `jsMinify(input[, sourceMap][, minimizerOptions][, extractComments])`

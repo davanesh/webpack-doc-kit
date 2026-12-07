@@ -6,6 +6,7 @@
 - [compileBooleanMatcher](namespaces/compileBooleanMatcher.md)
 - [dataURL](namespaces/dataURL.md)
 - [extractComments](namespaces/extractComments.md)
+- [pageEncoding](namespaces/pageEncoding.md)
 - [runtime](namespaces/runtime.md)
 - [serialization](namespaces/serialization.md)
 - [SetHelpers](namespaces/SetHelpers.md)

@@ -656,6 +656,17 @@ tag, so the tokenizer stays in the data state.
 
 ***
 
+## `readParsedTree`
+
+> **readParsedTree**: {object}
+
+**`Experimental`**
+
+* `tree` {HtmlSyntaxTree}
+* Returns: {void}
+
+***
+
 ## `startsWithAsciiWhitespace`
 
 > **startsWithAsciiWhitespace**: {object}
@@ -675,6 +686,16 @@ tag, so the tokenizer stays in the data state.
 
 * `value` {string}
 * Returns: {string}
+
+***
+
+## `takeParsedTree`
+
+> **takeParsedTree**: {object}
+
+**`Experimental`**
+
+* Returns: {null|HtmlSyntaxTree}
 
 ***
 

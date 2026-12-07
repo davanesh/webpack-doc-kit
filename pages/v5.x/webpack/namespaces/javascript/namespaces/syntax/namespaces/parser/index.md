@@ -803,7 +803,7 @@ id from 1, `0` is no node, and it reads as the CSS and HTML paths do.
 
 > Stability: 1 - Experimental
 
-* Returns: {SyntaxTree}
+* Returns: {JavascriptSyntaxTree}
 
 **`Experimental`**
 
@@ -3418,7 +3418,7 @@ that the named-capture goal symbol was the right one.
 
 **`Experimental`**
 
-* Returns: {null|SyntaxTree}
+* Returns: {null|JavascriptSyntaxTree}
 
 ***
 
@@ -3466,7 +3466,7 @@ that the named-capture goal symbol was the right one.
 
 **`Experimental`**
 
-* `tree` {SyntaxTree}
+* `tree` {JavascriptSyntaxTree}
 * `input` {string}
 * Returns: {void}
 
@@ -3508,7 +3508,7 @@ that the named-capture goal symbol was the right one.
 
 **`Experimental`**
 
-* Returns: {null|SyntaxTree}
+* Returns: {null|JavascriptSyntaxTree}
 
 ***
 
@@ -3530,7 +3530,7 @@ that the named-capture goal symbol was the right one.
 
 **`Experimental`**
 
-* `tree` {SyntaxTree}
+* `tree` {JavascriptSyntaxTree}
 * `program` {number}
 * `input` {string}
 * `visitors` {CompiledVisitorBucket[]}

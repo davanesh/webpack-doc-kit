@@ -738,6 +738,17 @@ for the sites that discard whitespace tokens. No-op while a token is cached.
 
 ***
 
+## `readParsedTree`
+
+> **readParsedTree**: {object}
+
+**`Experimental`**
+
+* `tree` {CssSyntaxTree}
+* Returns: {void}
+
+***
+
 ## `readToken`
 
 > **readToken**: {object}
@@ -760,6 +771,16 @@ for the sites that discard whitespace tokens. No-op while a token is cached.
 * `input` {string}
 * `pos` {number}
 * Returns: {number}
+
+***
+
+## `takeParsedTree`
+
+> **takeParsedTree**: {object}
+
+**`Experimental`**
+
+* Returns: {null|CssSyntaxTree}
 
 ***
 

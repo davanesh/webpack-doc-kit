@@ -37,6 +37,7 @@
 - [wasm](webpack/namespaces/wasm.md)
 - [web](webpack/namespaces/web.md)
 - [webworker](webpack/namespaces/webworker.md)
+- [worker](webpack/namespaces/worker-1.md)
 
 ## Class: `AsyncDependenciesBlock`
 
@@ -2936,6 +2937,14 @@ Returns warnings.
 
 Returns whether this dependency is of the given kind; a subclass is every kind its parent is.
 
+#### `isLocatedAt(loc)`
+
+* `loc` {RealDependencyLocation}
+* Returns: {boolean}
+
+Whether the dependency starts and ends where `loc` does, compared
+without building its `loc` object.
+
 #### `serialize(__namedParameters)`
 
 * `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
@@ -3775,6 +3784,15 @@ removes all warnings and errors
 * Returns: {CodeGenerationResult}
 
 Generates code and runtime requirements for this module.
+
+#### `deferrableCodeGeneration(context)`
+
+* `context` {CodeGenerationContext}
+* Returns: {CodeGenerationResult|Promise}
+
+Generates code like `codeGeneration`, or returns a promise of a function
+that finishes the result, for work the module sends to threads.
+`Compilation` calls this one.
 
 #### `deserialize(context)`
 
@@ -4873,14 +4891,14 @@ Applies the plugin by registering its hooks on the compiler.
 
 #### `new LoaderOptionsPlugin([options])`
 
-* `options` {LoaderOptionsPluginOptions|MatchObject|Record}
+* `options` {LoaderOptionsPluginArgument}
 * Returns: {LoaderOptionsPlugin}
 
 Creates an instance of LoaderOptionsPlugin.
 
 ### Properties
 
-* `options` {LoaderOptionsPluginOptions|MatchObject|Record}
+* `options` {LoaderOptionsPluginArgument}
 
 ### Methods
 
@@ -5121,6 +5139,15 @@ removes all warnings and errors
 * Returns: {CodeGenerationResult}
 
 Generates code and runtime requirements for this module.
+
+#### `deferrableCodeGeneration(context)`
+
+* `context` {CodeGenerationContext}
+* Returns: {CodeGenerationResult|Promise}
+
+Generates code like `codeGeneration`, or returns a promise of a function
+that finishes the result, for work the module sends to threads.
+`Compilation` calls this one.
 
 #### `deserialize(context)`
 
@@ -6510,6 +6537,15 @@ Generates code and runtime requirements for this module.
 * `associatedObjectForCache` {object}
 * Returns: {Source}
 
+#### `deferrableCodeGeneration(context)`
+
+* `context` {CodeGenerationContext}
+* Returns: {CodeGenerationResult|Promise}
+
+Generates code like `codeGeneration`, or returns a promise of a function
+that finishes the result, for work the module sends to threads.
+`Compilation` calls this one.
+
 #### `deserialize(context)`
 
 * `context` {ObjectDeserializerContextObjectMiddlewareObject_1}
@@ -7417,6 +7453,15 @@ removes all warnings and errors
 * Returns: {CodeGenerationResult}
 
 Generates code and runtime requirements for this module.
+
+#### `deferrableCodeGeneration(context)`
+
+* `context` {CodeGenerationContext}
+* Returns: {CodeGenerationResult|Promise}
+
+Generates code like `codeGeneration`, or returns a promise of a function
+that finishes the result, for work the module sends to threads.
+`Compilation` calls this one.
 
 #### `deserialize(context)`
 
@@ -9329,6 +9374,7 @@ A plugin types its own fields by declaration merging: `declare module "webpack" 
 ### Properties
 
 * `cachedGetErrors` {object}
+* `cachedGetOriginalLocation` {object} maps a location in a module's source after its loaders back to its original file, reading each source map once per stats call
 * `cachedGetWarnings` {object}
 * `compilation` {Compilation}
 * `compilationAuxiliaryFileToChunks` {Map}

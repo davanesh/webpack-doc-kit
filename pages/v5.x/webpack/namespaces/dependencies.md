@@ -157,6 +157,14 @@ Returns warnings.
 
 Returns whether this dependency is of the given kind; a subclass is every kind its parent is.
 
+#### `isLocatedAt(loc)`
+
+* `loc` {RealDependencyLocation}
+* Returns: {boolean}
+
+Whether the dependency starts and ends where `loc` does, compared
+without building its `loc` object.
+
 #### `serialize(__namedParameters)`
 
 * `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
@@ -381,6 +389,14 @@ Returns warnings.
 * Returns: {boolean}
 
 Returns whether this dependency is of the given kind; a subclass is every kind its parent is.
+
+#### `isLocatedAt(loc)`
+
+* `loc` {RealDependencyLocation}
+* Returns: {boolean}
+
+Whether the dependency starts and ends where `loc` does, compared
+without building its `loc` object.
 
 #### `serialize(__namedParameters)`
 
@@ -645,6 +661,14 @@ Returns warnings.
 
 Returns whether this dependency is of the given kind; a subclass is every kind its parent is.
 
+#### `isLocatedAt(loc)`
+
+* `loc` {RealDependencyLocation}
+* Returns: {boolean}
+
+Whether the dependency starts and ends where `loc` does, compared
+without building its `loc` object.
+
 #### `serialize(__namedParameters)`
 
 * `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
@@ -876,6 +900,14 @@ Returns warnings.
 
 Returns whether this dependency is of the given kind; a subclass is every kind its parent is.
 
+#### `isLocatedAt(loc)`
+
+* `loc` {RealDependencyLocation}
+* Returns: {boolean}
+
+Whether the dependency starts and ends where `loc` does, compared
+without building its `loc` object.
+
 #### `serialize(__namedParameters)`
 
 * `__namedParameters` {ObjectSerializerContextObjectMiddlewareObject_2}
@@ -1097,6 +1129,14 @@ Returns warnings.
 * Returns: {boolean}
 
 Returns whether this dependency is of the given kind; a subclass is every kind its parent is.
+
+#### `isLocatedAt(loc)`
+
+* `loc` {RealDependencyLocation}
+* Returns: {boolean}
+
+Whether the dependency starts and ends where `loc` does, compared
+without building its `loc` object.
 
 #### `serialize(__namedParameters)`
 
@@ -1320,6 +1360,14 @@ Returns warnings.
 * Returns: {boolean}
 
 Returns whether this dependency is of the given kind; a subclass is every kind its parent is.
+
+#### `isLocatedAt(loc)`
+
+* `loc` {RealDependencyLocation}
+* Returns: {boolean}
+
+Whether the dependency starts and ends where `loc` does, compared
+without building its `loc` object.
 
 #### `serialize(__namedParameters)`
 
