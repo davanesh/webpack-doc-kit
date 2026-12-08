@@ -470,12 +470,12 @@ for the sites that discard whitespace tokens. No-op while a token is cached.
 
 **`Experimental`**
 
-* `input` {string}
+* `input` {string|KeptTree}
 * `visitors` {CompiledVisitorBucket[]}
 * `writer` {undefined|PrintContext}
 * `options` {CssProcessOptions}
 * `path` {CssSyntaxPath}
-* Returns: {void}
+* Returns: {undefined|CssSyntaxTree}
 
 ***
 

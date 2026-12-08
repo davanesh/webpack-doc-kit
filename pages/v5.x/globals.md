@@ -2466,7 +2466,16 @@ Processes the provided run as child callback.
 
 Validates a value against a schema, skipping the schema when the precompiled check passes
 
-#### `watch(watchOptions, handler)`
+#### `watch(watchOptions)`
+
+##### Call Signature
+
+* `watchOptions` {WatchOptions}
+* Returns: {Watching}
+
+Returns a compiler watcher whose build results are read with `for await (const stats of watching)`.
+
+##### Call Signature
 
 * `watchOptions` {WatchOptions}
 * `handler` {CallbackWebpack}
@@ -8103,6 +8112,13 @@ Applies the plugin by registering its hooks on the compiler.
 
 ### Methods
 
+#### `[asyncIterator]()`
+
+* Returns: {AsyncIterator}
+
+Yields the stats of every build; a build error is thrown and closes the watching.
+Leaving the loop (`break`, `return`, a thrown error) closes the watching too.
+
 #### `close(callback)`
 
 * `callback` {object}
@@ -9849,7 +9865,6 @@ Defines the output file system type used by this module.
 * `readlink` {ReadlinkFs}
 * `realpath` {RealPathFs}
 * `relative` {object}
-* `rename` {object}
 * `rmdir` {object}
 * `stat` {StatFs}
 * `symlink` {object}

@@ -509,12 +509,12 @@ tag, so the tokenizer stays in the data state.
 
 **`Experimental`**
 
-* `input` {string}
+* `input` {string|KeptTree}
 * `visitors` {CompiledVisitorBucket[]}
 * `writer` {undefined|PrintContext}
 * `options` {HtmlProcessOptions}
 * `path` {HtmlSyntaxPath}
-* Returns: {void}
+* Returns: {undefined|HtmlSyntaxTree}
 
 ***
 

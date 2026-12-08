@@ -32,15 +32,22 @@ exposed as `webpack.javascript.syntax.printer`; unstable API
 
 ***
 
-## `prepareMinify`
+## `minifyOptionsKey`
 
-> **prepareMinify**: {object}
+> **minifyOptionsKey**: {object}
 
 **`Experimental`**
 
-* `text` {string}
 * `options` {JavascriptProcessOptions}
-* Returns: {object}
+* Returns: {string}
+
+***
+
+## `prepareMinify`
+
+> **prepareMinify**: {_functionSyntaxPrinter}
+
+**`Experimental`**
 
 ***
 

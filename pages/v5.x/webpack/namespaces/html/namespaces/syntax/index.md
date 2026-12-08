@@ -55,26 +55,6 @@ new HtmlSourceProcessor().use({ [NodeType.Element]: (path) => {}, [NodeType.Comm
 > Stability: 1 - Experimental
 
 * `input` {string}
-* `options` {HtmlProcessOptions|RunState|object|object}
-* Returns: {object}
-
-**`Experimental`**
-
-Parse `input` once and fire the visitors in source order. Asking for output
-- `mode`, the one thing that names it - makes the same walk print, given a
-printer supplied at construction: a
-[PrintContext](#printcontext) is created, each node's printer fires into it as the node
-finishes, and the result is returned as `{ code, map }`: the serialized output
-and, for a caller that named its input with `source` / `content`, the
-input->output source map - `map` is `undefined` without one. Asking for
-none of it only walks and returns `undefined`. A single parse - printing
-never re-parses; all configuration is per-call.
-
-##### Call Signature
-
-> Stability: 1 - Experimental
-
-* `input` {string}
 * `options` {HtmlProcessOptions|RunState|object}
 * Returns: {object}
 
@@ -94,7 +74,47 @@ never re-parses; all configuration is per-call.
 
 > Stability: 1 - Experimental
 
-* `input` {string}
+* `input` {string|KeptTree}
+* `options` {HtmlProcessOptions|RunState|object|object}
+* Returns: {object}
+
+**`Experimental`**
+
+Parse `input` once and fire the visitors in source order. Asking for output
+- `mode`, the one thing that names it - makes the same walk print, given a
+printer supplied at construction: a
+[PrintContext](#printcontext) is created, each node's printer fires into it as the node
+finishes, and the result is returned as `{ code, map }`: the serialized output
+and, for a caller that named its input with `source` / `content`, the
+input->output source map - `map` is `undefined` without one. Asking for
+none of it only walks and returns `undefined`. A single parse - printing
+never re-parses; all configuration is per-call.
+
+##### Call Signature
+
+> Stability: 1 - Experimental
+
+* `input` {string|KeptTree}
+* `options` {HtmlProcessOptions|RunState|object}
+* Returns: {object}
+
+**`Experimental`**
+
+Parse `input` once and fire the visitors in source order. Asking for output
+- `mode`, the one thing that names it - makes the same walk print, given a
+printer supplied at construction: a
+[PrintContext](#printcontext) is created, each node's printer fires into it as the node
+finishes, and the result is returned as `{ code, map }`: the serialized output
+and, for a caller that named its input with `source` / `content`, the
+input->output source map - `map` is `undefined` without one. Asking for
+none of it only walks and returns `undefined`. A single parse - printing
+never re-parses; all configuration is per-call.
+
+##### Call Signature
+
+> Stability: 1 - Experimental
+
+* `input` {string|KeptTree}
 * `options` {HtmlProcessOptions|RunState}
 * Returns: {undefined}
 

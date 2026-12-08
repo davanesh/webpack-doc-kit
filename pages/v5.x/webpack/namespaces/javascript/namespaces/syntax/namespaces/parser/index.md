@@ -3282,12 +3282,12 @@ that the named-capture goal symbol was the right one.
 
 **`Experimental`**
 
-* `input` {string}
+* `input` {string|KeptTree}
 * `visitors` {CompiledVisitorBucket[]}
 * `writer` {undefined|PrintContext}
 * `options` {JavascriptProcessOptions}
 * `path` {JavascriptSyntaxPath}
-* Returns: {void}
+* Returns: {undefined|object}
 
 ***
 
