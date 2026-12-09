@@ -1730,7 +1730,7 @@ Creates an instance of Compilation.
 * `assets` {CompilationAssets}
 * `assetsInfo` {Map}
 * `asyncEntrypoints` {Entrypoint[]}
-* `bail` {boolean}
+* `bail` {boolean} use `compilation.options.bail` instead
 * `buildDependencies` {LazySet}
 * `buildQueue` {AsyncQueue}
 * `buildTimeExecutedModules` {WeakSet}
@@ -1782,10 +1782,10 @@ Needed to detect build cycles.
 * `needAdditionalPass` {boolean}
 * `optionalBuildDependencies` {LazySet}
 * `options` {WebpackOptionsNormalizedWithDefaults}
-* `outputOptions` {OutputNormalizedWithDefaults}
+* `outputOptions` {OutputNormalizedWithDefaults} use `compilation.options.output` instead
 * `params` {CompilationParams}
 * `processDependenciesQueue` {AsyncQueue}
-* `profile` {boolean}
+* `profile` {boolean} use `compilation.options.profile` instead
 * `rebuildQueue` {AsyncQueue}
 * `records` {Records}
 * `requestShortener` {RequestShortener}
@@ -2325,12 +2325,12 @@ Creates an instance of Compiler.
 * `name` {string}
 * `options` {WebpackOptionsNormalized}
 * `outputFileSystem` {OutputFileSystem}
-* `outputPath` {string}
+* `outputPath` {string} use `compiler.root.options.output.path` instead
 * `parentCompilation` {Compilation}
 * `platform` {Readonly}
 * `records` {Records}
-* `recordsInputPath` {string}
-* `recordsOutputPath` {string}
+* `recordsInputPath` {string} use `compiler.options.recordsInputPath` instead
+* `recordsOutputPath` {string} use `compiler.options.recordsOutputPath` instead
 * `removedFiles` {ReadonlySet}
 * `requestShortener` {RequestShortener}
 * `resolverFactory` {ResolverFactory}
