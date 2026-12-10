@@ -34,6 +34,7 @@
   "modulehash": "globals.html#knownassetinfo#modulehash-1",
   "contenthash": "globals.html#knownassetinfo#contenthash-3",
   "contenthashDigest": "globals.html#knownassetinfo#contenthashdigest",
+  "filenameBase64Hashes": "globals.html#knownassetinfo#filenamebase64hashes",
   "sourceFilename": "globals.html#knownassetinfo#sourcefilename",
   "copied": "globals.html#knownassetinfo#copied",
   "symlink": "globals.html#outputfilesystem-2#symlink-1",

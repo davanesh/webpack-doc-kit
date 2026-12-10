@@ -3429,6 +3429,9 @@ that the named-capture goal symbol was the right one.
 **`Experimental`**
 
 * `message` {string}
+* `input` {string}
+* `pos` {number}
+* `strict` {boolean}
 * Returns: {string}
 
 ***

@@ -3957,7 +3957,7 @@ Invalidates the cached state associated with this value.
 
 ###### K
 
-`K` *extends* {"runtime"|"css"|"html"|"remote"|"consume-shared"|"context"|"normal"|"external"|"concatenated"}
+`K` *extends* {"runtime"|"css"|"html"|"remote"|"consume-shared"|"context"|"external"|"normal"|"concatenated"}
 * `kind` {K}
 * Returns: {boolean}
 
@@ -4145,7 +4145,7 @@ Gets source basic types.
 
 #### `new ExternalsPlugin(type, externals)`
 
-* `type` {"asset"|"asset-url"|"css-import"|"import"|"jsonp"|"var"|"this"|"script"|"module"|"commonjs"|"window"|"system"|"assign"|"self"|"global"|"promise"|"css-url"|"commonjs2"|"commonjs-module"|"commonjs-static"|"amd"|"amd-require"|"amd-async"|"umd"|"umd2"|"module-import"|"node-commonjs"|object}
+* `type` {"asset"|"asset-url"|"css-import"|"import"|"jsonp"|"var"|"this"|"script"|"module"|"commonjs"|"assign"|"self"|"window"|"global"|"system"|"promise"|"css-url"|"commonjs2"|"commonjs-module"|"commonjs-static"|"amd"|"amd-require"|"amd-async"|"umd"|"umd2"|"module-import"|"node-commonjs"|object}
 * `externals` {Externals}
 * Returns: {ExternalsPlugin}
 
@@ -4154,7 +4154,7 @@ Creates an instance of ExternalsPlugin.
 ### Properties
 
 * `externals` {Externals}
-* `type` {"asset"|"asset-url"|"css-import"|"import"|"jsonp"|"var"|"this"|"script"|"module"|"commonjs"|"window"|"system"|"assign"|"self"|"global"|"promise"|"css-url"|"commonjs2"|"commonjs-module"|"commonjs-static"|"amd"|"amd-require"|"amd-async"|"umd"|"umd2"|"module-import"|"node-commonjs"|object}
+* `type` {"asset"|"asset-url"|"css-import"|"import"|"jsonp"|"var"|"this"|"script"|"module"|"commonjs"|"assign"|"self"|"window"|"global"|"system"|"promise"|"css-url"|"commonjs2"|"commonjs-module"|"commonjs-static"|"amd"|"amd-require"|"amd-async"|"umd"|"umd2"|"module-import"|"node-commonjs"|object}
 
 ### Methods
 
@@ -5305,7 +5305,7 @@ Invalidates the cached state associated with this value.
 
 ###### K
 
-`K` *extends* {"runtime"|"css"|"html"|"remote"|"consume-shared"|"context"|"normal"|"external"|"concatenated"}
+`K` *extends* {"runtime"|"css"|"html"|"remote"|"consume-shared"|"context"|"external"|"normal"|"concatenated"}
 * `kind` {K}
 * Returns: {boolean}
 
@@ -6304,14 +6304,14 @@ Checks whether this multi stats has warnings.
 
 #### `toJson([options])`
 
-* `options` {boolean|"summary"|"none"|"normal"|"verbose"|"errors-only"|"errors-warnings"|"minimal"|"detailed"|StatsOptions}
+* `options` {boolean|"verbose"|"summary"|"none"|"normal"|"errors-only"|"errors-warnings"|"minimal"|"detailed"|StatsOptions}
 * Returns: {StatsCompilation}
 
 Returns json output.
 
 #### `toString([options])`
 
-* `options` {boolean|"summary"|"none"|"normal"|"verbose"|"errors-only"|"errors-warnings"|"minimal"|"detailed"|StatsOptions}
+* `options` {boolean|"verbose"|"summary"|"none"|"normal"|"errors-only"|"errors-warnings"|"minimal"|"detailed"|StatsOptions}
 * Returns: {string}
 
 Returns a string representation.
@@ -6712,7 +6712,7 @@ Invalidates the cached state associated with this value.
 
 ###### K
 
-`K` *extends* {"runtime"|"css"|"html"|"remote"|"consume-shared"|"context"|"normal"|"external"|"concatenated"}
+`K` *extends* {"runtime"|"css"|"html"|"remote"|"consume-shared"|"context"|"external"|"normal"|"concatenated"}
 * `kind` {K}
 * Returns: {boolean}
 
@@ -7638,7 +7638,7 @@ Invalidates the cached state associated with this value.
 
 ###### K
 
-`K` *extends* {"runtime"|"css"|"html"|"remote"|"consume-shared"|"context"|"normal"|"external"|"concatenated"}
+`K` *extends* {"runtime"|"css"|"html"|"remote"|"consume-shared"|"context"|"external"|"normal"|"concatenated"}
 * `kind` {K}
 * Returns: {boolean}
 
@@ -7918,14 +7918,14 @@ Checks whether this stats has warnings.
 
 #### `toJson([options])`
 
-* `options` {boolean|"summary"|"none"|"normal"|"verbose"|"errors-only"|"errors-warnings"|"minimal"|"detailed"|StatsOptions}
+* `options` {boolean|"verbose"|"summary"|"none"|"normal"|"errors-only"|"errors-warnings"|"minimal"|"detailed"|StatsOptions}
 * Returns: {StatsCompilation}
 
 Returns json output.
 
 #### `toString([options])`
 
-* `options` {boolean|"summary"|"none"|"normal"|"verbose"|"errors-only"|"errors-warnings"|"minimal"|"detailed"|StatsOptions}
+* `options` {boolean|"verbose"|"summary"|"none"|"normal"|"errors-only"|"errors-warnings"|"minimal"|"detailed"|StatsOptions}
 * Returns: {string}
 
 Returns a string representation.
@@ -8592,7 +8592,7 @@ Options object as provided by the user.
 * `extends` {string|string[]} Extend configuration from another configuration (only works when using webpack-cli).
 * `externals` {string|RegExp|ExternalItemObject|object|object|ExternalItem[]} Specify dependencies that shouldn't be resolved by webpack, but should become dependencies of the resulting bundle. The kind of the dependency depends on `output.libraryTarget`.
 * `externalsPresets` {ExternalsPresets} Enable presets of externals for specific targets.
-* `externalsType` {"asset"|"asset-url"|"css-import"|"import"|"jsonp"|"var"|"this"|"script"|"module"|"commonjs"|"window"|"system"|"assign"|"self"|"global"|"promise"|"css-url"|"commonjs2"|"commonjs-module"|"commonjs-static"|"amd"|"amd-require"|"amd-async"|"umd"|"umd2"|"module-import"|"node-commonjs"} Specifies the default type of externals ('amd*', 'umd*', 'system' and 'jsonp' depend on output.libraryTarget set to the same value).
+* `externalsType` {"asset"|"asset-url"|"css-import"|"import"|"jsonp"|"var"|"this"|"script"|"module"|"commonjs"|"assign"|"self"|"window"|"global"|"system"|"promise"|"css-url"|"commonjs2"|"commonjs-module"|"commonjs-static"|"amd"|"amd-require"|"amd-async"|"umd"|"umd2"|"module-import"|"node-commonjs"} Specifies the default type of externals ('amd*', 'umd*', 'system' and 'jsonp' depend on output.libraryTarget set to the same value).
 * `ignoreWarnings` {RegExp|object|object[]} Ignore specific warnings.
 * `infrastructureLogging` {InfrastructureLogging} Options for infrastructure level logging.
 * `loader` {Loader} Custom values available in the loader context.
@@ -8612,7 +8612,7 @@ Options object as provided by the user.
 * `resolve` {ResolveOptionsWebpackOptions} Options for the resolver.
 * `resolveLoader` {ResolveOptionsWebpackOptions} Options for the resolver when resolving loaders.
 * `snapshot` {SnapshotOptionsWebpackOptions} Options affecting how file system snapshots are created and validated.
-* `stats` {boolean|"summary"|"none"|"normal"|"verbose"|"errors-only"|"errors-warnings"|"minimal"|"detailed"|StatsOptions} Stats options object or preset name.
+* `stats` {boolean|"verbose"|"summary"|"none"|"normal"|"errors-only"|"errors-warnings"|"minimal"|"detailed"|StatsOptions} Stats options object or preset name.
 * `target` {string|false|string[]} Environment to build for. An array of environments to build for all of them when possible.
 * `validate` {boolean} Enable validation of webpack configuration. Defaults to true in development mode. In production mode, defaults to true unless futureDefaults is enabled, then defaults to false.
 * `watch` {boolean} Enter watch mode, which rebuilds on file change.
@@ -8829,6 +8829,7 @@ A plugin types its own fields by declaration merging: `declare module "webpack" 
 * `contenthashDigest` {Record} maps a `[contenthash:<digest>]` value to its digest, so `RealContentHashPlugin` re-encodes the recomputed hash in it
 * `copied` {boolean} true, when the asset was copied from a file by `output.copy`
 * `development` {boolean} true, when asset is only used for development and doesn't count towards user-facing assets
+* `filenameBase64Hashes` {string[]} interpolated Base64 hashes used in the asset filename
 * `fullhash` {string|string[]} the value(s) of the full hash used for this asset
 * `hotModuleReplacement` {boolean} true, when asset ships data for updating an existing application (HMR)
 * `htmlPageEmittedName` {string} the name a content-hashed HTML page was emitted as, kept until `RealContentHashPlugin` has renamed it
@@ -9127,7 +9128,7 @@ A plugin types its own stats options by declaration merging: `declare module "we
 * `groupModulesByPath` {boolean}
 * `groupModulesByType` {boolean}
 * `ids` {boolean}
-* `logging` {false|"none"|"error"|"log"|"verbose"|"warn"|"info"}
+* `logging` {false|"log"|"verbose"|"none"|"error"|"warn"|"info"}
 * `loggingDebug` {object[]}
 * `loggingTrace` {boolean}
 * `modulesSort` {string|false}
@@ -10253,7 +10254,7 @@ Stats options object.
 * `cached` {boolean} Add information about cached (not built) modules (deprecated: use 'cachedModules' instead).
 * `cachedAssets` {boolean} Show cached assets (setting this to `false` only shows emitted files).
 * `cachedModules` {boolean} Add information about cached (not built) modules.
-* `children` {boolean|"summary"|"none"|"normal"|"verbose"|"errors-only"|"errors-warnings"|"minimal"|"detailed"|StatsOptions|StatsValue[]} Add children information.
+* `children` {boolean|"verbose"|"summary"|"none"|"normal"|"errors-only"|"errors-warnings"|"minimal"|"detailed"|StatsOptions|StatsValue[]} Add children information.
 * `chunkGroupAuxiliary` {boolean} Display auxiliary assets in chunk groups.
 * `chunkGroupChildren` {boolean} Display children of chunk groups.
 * `chunkGroupMaxAssets` {number} Limit of assets displayed in chunk groups.
@@ -10297,7 +10298,7 @@ Stats options object.
 * `hints` {boolean} Add performance hints reported with 'performance.hints: "stats"'.
 * `hintsCount` {boolean} Add the number of performance hints.
 * `ids` {boolean} Add ids.
-* `logging` {boolean|"none"|"error"|"log"|"verbose"|"warn"|"info"} Add logging output.
+* `logging` {boolean|"log"|"verbose"|"none"|"error"|"warn"|"info"} Add logging output.
 * `loggingDebug` {string|boolean|RegExp|FilterItemTypes[]|object} Include debug logging of specified loggers (i. e. for plugins or loaders). Filters can be Strings, RegExps or Functions.
 * `loggingTrace` {boolean} Add stack traces to logging output.
 * `moduleAssets` {boolean} Add information about assets inside modules.
@@ -10439,7 +10440,7 @@ Normalized webpack options object.
 * `experiments` {ExperimentsNormalized} Enables/Disables experiments (experimental features with relax SemVer compatibility).
 * `externals` {Externals} Specify dependencies that shouldn't be resolved by webpack, but should become dependencies of the resulting bundle. The kind of the dependency depends on `output.libraryTarget`.
 * `externalsPresets` {ExternalsPresets} Enable presets of externals for specific targets.
-* `externalsType` {"asset"|"asset-url"|"css-import"|"import"|"jsonp"|"var"|"this"|"script"|"module"|"commonjs"|"window"|"system"|"assign"|"self"|"global"|"promise"|"css-url"|"commonjs2"|"commonjs-module"|"commonjs-static"|"amd"|"amd-require"|"amd-async"|"umd"|"umd2"|"module-import"|"node-commonjs"} Specifies the default type of externals ('amd*', 'umd*', 'system' and 'jsonp' depend on output.libraryTarget set to the same value).
+* `externalsType` {"asset"|"asset-url"|"css-import"|"import"|"jsonp"|"var"|"this"|"script"|"module"|"commonjs"|"assign"|"self"|"window"|"global"|"system"|"promise"|"css-url"|"commonjs2"|"commonjs-module"|"commonjs-static"|"amd"|"amd-require"|"amd-async"|"umd"|"umd2"|"module-import"|"node-commonjs"} Specifies the default type of externals ('amd*', 'umd*', 'system' and 'jsonp' depend on output.libraryTarget set to the same value).
 * `ignoreWarnings` {object[]} Ignore specific warnings.
 * `infrastructureLogging` {InfrastructureLogging} Options for infrastructure level logging.
 * `loader` {Loader} Custom values available in the loader context.
